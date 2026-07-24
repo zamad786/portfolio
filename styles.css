@@ -775,13 +775,13 @@ section{
 
 .python{
 
-    width:95%;
+    width:75%;
 
 }
 
 .html{
 
-    width:90%;
+    width:95%;
 
 }
 
@@ -793,7 +793,7 @@ section{
 
 .javascript{
 
-    width:80%;
+    width:65%;
 
 }
 
@@ -805,7 +805,7 @@ section{
 
 .wireshark{
 
-    width:90%;
+    width:75%;
 
 }
 
@@ -817,7 +817,7 @@ section{
 
 .ns3{
 
-    width:88%;
+    width:80%;
 
 }
 
