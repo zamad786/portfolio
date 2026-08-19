@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Muhammad Zamad Qureshi | Research Portfolio</title>
+    <link rel="icon" type="image/png" href="microscope.png">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +27,33 @@
 
 <body>
 
+    <!-- SCROLL PROGRESS INDICATOR -->
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- GLOBAL ANIMATED BACKGROUND -->
+    <canvas id="bgCanvas"></canvas>
+    <div class="bg-decoration">
+        <div class="bg-orb bg-orb-1" data-parallax="0.02"></div>
+        <div class="bg-orb bg-orb-2" data-parallax="0.03"></div>
+        <div class="bg-orb bg-orb-3" data-parallax="0.01"></div>
+        <div class="bg-orb bg-orb-4" data-parallax="0.02"></div>
+        <div class="network-grid" data-parallax="0.01"></div>
+        <div class="floating-tech" data-parallax="0.015">
+            <i class="fa-solid fa-brain"></i>
+            <i class="fa-solid fa-shield-halved"></i>
+            <i class="fa-solid fa-satellite-dish"></i>
+            <i class="fa-solid fa-microchip"></i>
+            <i class="fa-solid fa-network-wired"></i>
+            <i class="fa-solid fa-cloud"></i>
+        </div>
+    </div>
+
     <!-- ==========================================
                     HEADER
     =========================================== -->
@@ -36,11 +64,13 @@
 
         <nav>
 
-            <div class="logo">
+            <a href="#home" class="logo" aria-label="Go to homepage">
 
-                Muhammad Zamad Qureshi
+                <span class="logo-mark">
+                    MZQ
+                </span>
 
-            </div>
+            </a>
 
             <ul class="nav-links">
 
@@ -62,7 +92,7 @@
 
                 <li>
 
-                    <button id="darkModeBtn">
+                    <button id="darkModeBtn" class="theme-toggle">
 
                         🌙
 
@@ -80,29 +110,29 @@
 
         <section class="hero">
 
-            <div class="hero-content fade">
+            <div class="hero-content fade" data-animate="hero">
 
-                <span class="hero-badge">
+                <span class="hero-badge" data-animate="badge" data-delay="0.1">
 
                     <i class="fa-solid fa-microchip"></i>
 
-                    AI Researcher & Network Security Enthusiast
+                    AI Researcher &amp; Network Security Enthusiast
 
                 </span>
 
-                <h1>
+                <h1 data-animate="name" data-delay="0.2">
 
                     Muhammad Zamad Qureshi
 
                 </h1>
 
-                <h3>
+                <h3 class="hero-subtitle" data-animate="subtitle" data-delay="0.3">
 
-                    Researcher
+                    <span class="typing-text" id="typingText">Researcher</span>
 
                 </h3>
 
-                <p class="hero-description">
+                <p class="hero-description" data-animate="desc" data-delay="0.1">
 
                     Passionate researcher specializing in
                     <strong>Federated Learning</strong>,
@@ -114,7 +144,7 @@
 
                 </p>
 
-                <p class="hero-description">
+                <p class="hero-description" data-animate="desc" data-delay="0.2">
 
                     Currently implementing
                     <strong>Privacy-Preserving Federated Learning</strong>
@@ -124,7 +154,7 @@
 
                 </p>
 
-                <div class="hero-buttons">
+                <div class="hero-buttons" data-animate="cta" data-delay="0.5">
 
                     <a href="#contact" class="btn primary-btn">
 
@@ -144,7 +174,7 @@
 
                 </div>
 
-                <div class="social-icons">
+                <div class="social-icons" data-animate="social" data-delay="0.6">
 
                     <a href="https://github.com/zamad786"
                         target="_blank">
@@ -184,88 +214,57 @@
                     STATISTICS
         =========================================== -->
 
-        <section class="stats fade">
+        <section class="stats" data-animate="stats">
 
-            <div class="stat-card">
+            <div class="stat-card" data-animate="stat" data-delay="0">
 
                 <i class="fa-solid fa-file-lines"></i>
 
-                <h2>
+                <h2 class="stat-number" data-target="2+">2+</h2>
 
-                    2+
-
-                </h2>
-
-                <p>
-
-                    Research Publications
-
-                </p>
+                <p>Research Publications</p>
 
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card" data-animate="stat" data-delay="0.1">
 
                 <i class="fa-solid fa-laptop-code"></i>
 
-                <h2>
+                <h2 class="stat-number" data-target="8+">8+</h2>
 
-                    8+
-
-                </h2>
-
-                <p>
-
-                    Technical Skills
-
-                </p>
+                <p>Technical Skills</p>
 
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card" data-animate="stat" data-delay="0.2">
 
                 <i class="fa-solid fa-network-wired"></i>
 
-                <h2>
+                <h2 class="stat-number" data-target="4+">4+</h2>
 
-                    4+
-
-                </h2>
-
-                <p>
-
-                    Networking Tools
-
-                </p>
+                <p>Networking Tools</p>
 
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card" data-animate="stat" data-delay="0.3">
 
                 <i class="fa-solid fa-brain"></i>
 
-                <h2>
+                <h2>AI</h2>
 
-                    AI
-
-                </h2>
-
-                <p>
-
-                    Research & Innovation
-
-                </p>
+                <p>Research &amp; Innovation</p>
 
             </div>
 
         </section>
+
         <!-- ==========================================
                         ABOUT
         =========================================== -->
 
-        <section id="about" class="fade">
+        <section id="about" class="fade" data-animate="section">
 
-            <div class="section-title">
+            <div class="section-title" data-animate="heading">
 
                 <span>Who Am I?</span>
 
@@ -275,7 +274,7 @@
 
             <div class="about-container">
 
-                <div class="about-text">
+                <div class="about-text card-glow">
 
                     <p>
 
@@ -283,7 +282,7 @@
                         a passionate researcher with strong interests in
                         Artificial Intelligence, Federated Learning,
                         Reinforcement Learning, IoT Security,
-                        Network Security ,Satellite Networking and AI-enabled 6G Networks.
+                        Network Security and AI-enabled 6G Networks.
 
                     </p>
 
@@ -330,9 +329,9 @@
                     EDUCATION
         =========================================== -->
 
-        <section id="education" class="fade">
+        <section id="education" class="fade" data-animate="section">
 
-            <div class="section-title">
+            <div class="section-title" data-animate="heading">
 
                 <span>Academic Journey</span>
 
@@ -340,13 +339,13 @@
 
             </div>
 
-            <div class="timeline">
+            <div class="timeline" data-animate="timeline">
 
-                <div class="timeline-item">
+                <div class="timeline-item" data-animate="timeline-item" data-delay="0">
 
                     <div class="timeline-dot"></div>
 
-                    <div class="timeline-content">
+                    <div class="timeline-content card-glow">
 
                         <h3>
 
@@ -374,11 +373,11 @@
 
                 </div>
 
-                <div class="timeline-item">
+                <div class="timeline-item" data-animate="timeline-item" data-delay="0.2">
 
                     <div class="timeline-dot"></div>
 
-                    <div class="timeline-content">
+                    <div class="timeline-content card-glow">
 
                         <h3>
 
@@ -417,9 +416,9 @@
                 RESEARCH INTERESTS
         =========================================== -->
 
-        <section id="research" class="fade">
+        <section id="research" class="fade" data-animate="section">
 
-            <div class="section-title">
+            <div class="section-title" data-animate="heading">
 
                 <span>Areas of Interest</span>
 
@@ -429,7 +428,7 @@
 
             <div class="research-grid">
 
-                <div class="research-card">
+                <div class="research-card card-glow" data-animate="research-card" data-delay="0">
 
                     <i class="fa-solid fa-robot"></i>
 
@@ -441,7 +440,7 @@
 
                 </div>
 
-                <div class="research-card">
+                <div class="research-card card-glow" data-animate="research-card" data-delay="0.1">
 
                     <i class="fa-solid fa-microchip"></i>
 
@@ -453,7 +452,7 @@
 
                 </div>
 
-                <div class="research-card">
+                <div class="research-card card-glow" data-animate="research-card" data-delay="0.2">
 
                     <i class="fa-solid fa-shield-halved"></i>
 
@@ -465,7 +464,7 @@
 
                 </div>
 
-                <div class="research-card">
+                <div class="research-card card-glow" data-animate="research-card" data-delay="0.3">
 
                     <i class="fa-solid fa-brain"></i>
 
@@ -477,7 +476,7 @@
 
                 </div>
 
-                <div class="research-card">
+                <div class="research-card card-glow" data-animate="research-card" data-delay="0.4">
 
                     <i class="fa-solid fa-lock"></i>
 
@@ -489,7 +488,7 @@
 
                 </div>
 
-                <div class="research-card">
+                <div class="research-card card-glow" data-animate="research-card" data-delay="0.5">
 
                     <i class="fa-solid fa-wifi"></i>
 
@@ -501,7 +500,7 @@
 
                 </div>
 
-                <div class="research-card">
+                <div class="research-card card-glow" data-animate="research-card" data-delay="0.6">
 
                     <i class="fa-solid fa-satellite-dish"></i>
 
@@ -513,7 +512,7 @@
 
                 </div>
 
-                <div class="research-card">
+                <div class="research-card card-glow" data-animate="research-card" data-delay="0.7">
 
                     <i class="fa-solid fa-cloud"></i>
 
@@ -534,9 +533,9 @@
                     SKILLS
         =========================================== -->
 
-        <section id="skills" class="fade">
+        <section id="skills" class="fade" data-animate="section">
 
-            <div class="section-title">
+            <div class="section-title" data-animate="heading">
 
                 <span>Professional Expertise</span>
 
@@ -544,29 +543,11 @@
 
             </div>
 
-            <div class="skill">
+            <div class="skill" data-animate="skill-item" data-delay="0">
 
                 <div class="skill-info">
 
                     <span>Python</span>
-
-                    <span>75%</span>
-
-                </div>
-
-                <div class="progress-bar">
-
-                    <div class="progress python"></div>
-
-                </div>
-
-            </div>
-
-            <div class="skill">
-
-                <div class="skill-info">
-
-                    <span>HTML</span>
 
                     <span>95%</span>
 
@@ -574,13 +555,31 @@
 
                 <div class="progress-bar">
 
-                    <div class="progress html"></div>
+                    <div class="progress python" data-width="95%"></div>
 
                 </div>
 
             </div>
 
-            <div class="skill">
+            <div class="skill" data-animate="skill-item" data-delay="0.1">
+
+                <div class="skill-info">
+
+                    <span>HTML</span>
+
+                    <span>90%</span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress html" data-width="90%"></div>
+
+                </div>
+
+            </div>
+
+            <div class="skill" data-animate="skill-item" data-delay="0.2">
 
                 <div class="skill-info">
 
@@ -592,31 +591,31 @@
 
                 <div class="progress-bar">
 
-                    <div class="progress css"></div>
+                    <div class="progress css" data-width="88%"></div>
 
                 </div>
 
             </div>
 
-            <div class="skill">
+            <div class="skill" data-animate="skill-item" data-delay="0.3">
 
                 <div class="skill-info">
 
                     <span>JavaScript</span>
 
-                    <span>65%</span>
+                    <span>80%</span>
 
                 </div>
 
                 <div class="progress-bar">
 
-                    <div class="progress javascript"></div>
+                    <div class="progress javascript" data-width="80%"></div>
 
                 </div>
 
             </div>
 
-            <div class="skill">
+            <div class="skill" data-animate="skill-item" data-delay="0.4">
 
                 <div class="skill-info">
 
@@ -628,31 +627,31 @@
 
                 <div class="progress-bar">
 
-                    <div class="progress cisco"></div>
+                    <div class="progress cisco" data-width="95%"></div>
 
                 </div>
 
             </div>
 
-            <div class="skill">
+            <div class="skill" data-animate="skill-item" data-delay="0.5">
 
                 <div class="skill-info">
 
                     <span>Wireshark</span>
 
-                    <span>75%</span>
+                    <span>90%</span>
 
                 </div>
 
                 <div class="progress-bar">
 
-                    <div class="progress wireshark"></div>
+                    <div class="progress wireshark" data-width="90%"></div>
 
                 </div>
 
             </div>
 
-            <div class="skill">
+            <div class="skill" data-animate="skill-item" data-delay="0.6">
 
                 <div class="skill-info">
 
@@ -664,38 +663,39 @@
 
                 <div class="progress-bar">
 
-                    <div class="progress omnet"></div>
+                    <div class="progress omnet" data-width="92%"></div>
 
                 </div>
 
             </div>
 
-            <div class="skill">
+            <div class="skill" data-animate="skill-item" data-delay="0.7">
 
                 <div class="skill-info">
 
                     <span>NS3</span>
 
-                    <span>80%</span>
+                    <span>88%</span>
 
                 </div>
 
                 <div class="progress-bar">
 
-                    <div class="progress ns3"></div>
+                    <div class="progress ns3" data-width="88%"></div>
 
                 </div>
 
             </div>
 
         </section>
-                <!-- ==========================================
+
+        <!-- ==========================================
                         PROJECTS
         =========================================== -->
 
-        <section id="projects" class="fade">
+        <section id="projects" class="fade" data-animate="section">
 
-            <div class="section-title">
+            <div class="section-title" data-animate="heading">
 
                 <span>Featured Work</span>
 
@@ -705,7 +705,7 @@
 
             <div class="project-grid">
 
-                <div class="project-card">
+                <div class="project-card card-glow" data-animate="project-card" data-delay="0">
 
                     <i class="fa-solid fa-shield-virus project-icon"></i>
 
@@ -726,7 +726,7 @@
 
                 </div>
 
-                <div class="project-card">
+                <div class="project-card card-glow" data-animate="project-card" data-delay="0.2">
 
                     <i class="fa-solid fa-brain project-icon"></i>
 
@@ -748,13 +748,13 @@
 
                 </div>
 
-                <div class="project-card">
+                <div class="project-card card-glow" data-animate="project-card" data-delay="0.4">
 
                     <i class="fa-solid fa-network-wired project-icon"></i>
 
                     <h3>
 
-                        Network Simulation & Analysis
+                        Network Simulation &amp; Analysis
 
                     </h3>
 
@@ -780,14 +780,13 @@
 
 
 
-
         <!-- ==========================================
                     PUBLICATIONS
         =========================================== -->
 
-        <section id="publications" class="fade">
+        <section id="publications" class="fade" data-animate="section">
 
-            <div class="section-title">
+            <div class="section-title" data-animate="heading">
 
                 <span>Research Contributions</span>
 
@@ -795,7 +794,7 @@
 
             </div>
 
-            <div class="publication-card">
+            <div class="publication-card card-glow" data-animate="publication-card" data-delay="0">
 
                 <span class="badge">
 
@@ -829,7 +828,7 @@
 
             </div>
 
-            <div class="publication-card">
+            <div class="publication-card card-glow" data-animate="publication-card" data-delay="0.2">
 
                 <span class="badge">
 
@@ -868,14 +867,13 @@
 
 
 
-
         <!-- ==========================================
                     RANDOM JOKE
         =========================================== -->
 
-        <section id="fun" class="fade">
+        <section id="fun" class="fade" data-animate="section">
 
-            <div class="section-title">
+            <div class="section-title" data-animate="heading">
 
                 <span>Developer Corner</span>
 
@@ -883,13 +881,15 @@
 
             </div>
 
-            <button id="jokeBtn">
+            <button id="jokeBtn" class="btn joke-btn">
 
-                😂 Generate Joke
+                <i class="fa-solid fa-face-laugh-beam"></i>
+
+                &#129314; Generate Joke
 
             </button>
 
-            <div class="joke-box">
+            <div class="joke-box card-glow">
 
                 <p id="joke">
 
@@ -904,14 +904,13 @@
 
 
 
-
         <!-- ==========================================
                     CONTACT
         =========================================== -->
 
-        <section id="contact" class="fade">
+        <section id="contact" class="fade" data-animate="section">
 
-            <div class="section-title">
+            <div class="section-title" data-animate="heading">
 
                 <span>Let's Connect</span>
 
@@ -921,7 +920,7 @@
 
             <div class="contact-grid">
 
-                <div class="contact-card">
+                <div class="contact-card card-glow" data-animate="contact-card" data-delay="0">
 
                     <i class="fa-solid fa-envelope"></i>
 
@@ -935,7 +934,7 @@
 
                 </div>
 
-                <div class="contact-card">
+                <div class="contact-card card-glow" data-animate="contact-card" data-delay="0.1">
 
                     <i class="fa-solid fa-phone"></i>
 
@@ -949,7 +948,7 @@
 
                 </div>
 
-                <div class="contact-card">
+                <div class="contact-card card-glow" data-animate="contact-card" data-delay="0.2">
 
                     <i class="fab fa-github"></i>
 
@@ -964,7 +963,7 @@
 
                 </div>
 
-                <div class="contact-card">
+                <div class="contact-card card-glow" data-animate="contact-card" data-delay="0.3">
 
                     <i class="fab fa-linkedin"></i>
 
@@ -1045,6 +1044,10 @@
     </footer>
 
     <script src="script.js"></script>
+<!-- BACK TO TOP BUTTON -->
+<a href="#home" id="backToTop" class="back-to-top" aria-label="Back to Home">
+    <i class="fa-solid fa-arrow-up"></i>
+</a>
 
 </body>
 
